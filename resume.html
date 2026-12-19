@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md. Nazmul Hossain — Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#1a73a7;
+  --dark:#1e1e1e;
+  --gray:#555;
+  --light-gray:#888;
+  --bg-sidebar:#f8f8f8;
+  --accent:#e8f4f8;
+  --border:#e0e0e0;
+  --green:#2ecc71;
+}
+body{font-family:'Inter',sans-serif;color:var(--dark);background:#fff;font-size:11px;line-height:1.5}
+@page{size:A4;margin:0}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.resume{display:grid;grid-template-columns:260px 1fr;min-height:1122px;max-width:794px;margin:0 auto;background:#fff;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{background:var(--bg-sidebar);padding:28px 22px;display:flex;flex-direction:column;gap:18px}
+.photo{width:140px;height:140px;border-radius:50%;object-fit:cover;margin:0 auto 4px;display:block;border:3px solid var(--primary)}
+.sidebar-name{text-align:center;margin-bottom:2px}
+.sidebar-name h1{font-size:18px;font-weight:800;color:var(--dark);letter-spacing:-0.3px}
+.sidebar-name p{font-size:11px;color:var(--primary);font-weight:600;margin-top:2px}
+.sidebar-name .portfolio{font-size:9.5px;color:var(--primary);font-weight:500;margin-top:3px}
+.sidebar-name .portfolio a{color:var(--primary);text-decoration:none}
+.sidebar-bio{font-size:10px;color:var(--gray);line-height:1.55;text-align:left}
+
+.section-title{font-size:12px;font-weight:700;color:var(--dark);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.section-title .dot{width:7px;height:7px;border-radius:50%;background:var(--primary);display:inline-block}
+
+/* Skills grid */
+.skills-category{margin-bottom:10px}
+.skills-category .cat-label{font-size:9px;font-weight:700;color:var(--primary);margin-bottom:5px;display:flex;align-items:center;gap:4px}
+.skills-category .cat-label i{font-size:7px}
+.skills-grid{display:flex;flex-wrap:wrap;gap:4px}
+.skill-chip{font-size:8.5px;background:#fff;border:1px solid var(--border);border-radius:4px;padding:3px 7px;color:var(--dark);font-weight:500}
+.skill-bullets{font-size:9px;color:var(--gray);line-height:1.6;padding-left:12px}
+.skill-bullets li{margin-bottom:1px}
+
+/* Contact */
+.contact-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+.contact-item i{color:var(--primary);font-size:11px;margin-top:2px;width:14px;text-align:center}
+.contact-item .label{font-size:9px;color:var(--light-gray);font-weight:500}
+.contact-item .value{font-size:10px;color:var(--dark);font-weight:500;word-break:break-all}
+.contact-item a{color:var(--dark);text-decoration:none}
+
+/* Socials */
+.social-item{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.social-icon{width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px}
+.social-icon.linkedin{background:#0077b5}
+.social-icon.twitter{background:#1da1f2}
+.social-icon.github{background:#333}
+.social-icon.facebook{background:#1877f2}
+.social-item .handle{font-size:10px;color:var(--dark)}
+.social-item .platform{font-size:8.5px;color:var(--light-gray);font-weight:500}
+
+/* Tools grid */
+.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tool-box{background:#fff;border:1px solid var(--border);border-radius:6px;padding:6px 4px;text-align:center}
+.tool-box i{font-size:16px;display:block;margin-bottom:3px}
+.tool-box .tool-name{font-size:7.5px;font-weight:700;color:var(--dark);line-height:1.2}
+.tool-box .tool-desc{font-size:6.5px;color:var(--light-gray);line-height:1.2;margin-top:1px}
+.tool-powerbi{color:#f2c811}
+.tool-python{color:#3776ab}
+.tool-sql{color:#cc2927}
+.tool-excel{color:#217346}
+.tool-ga{color:#e37400}
+.tool-metabase{color:#509ee3}
+.tool-git{color:#f05032}
+.tool-chatgpt{color:#10a37f}
+
+/* Languages */
+.lang-item{margin-bottom:6px}
+.lang-name{font-size:11px;font-weight:600;color:var(--dark)}
+.lang-level{font-size:9px;color:var(--light-gray)}
+.lang-bar{height:4px;background:var(--border);border-radius:2px;margin-top:3px;overflow:hidden}
+.lang-bar .fill{height:100%;background:var(--primary);border-radius:2px}
+
+/* MAIN CONTENT */
+.main{padding:28px 26px;display:flex;flex-direction:column;gap:20px}
+.main-section-title{font-size:20px;font-weight:700;color:var(--dark);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.main-section-title .dot{width:9px;height:9px;border-radius:50%;background:var(--primary);display:inline-block}
+
+/* Experience */
+.exp-item{display:grid;grid-template-columns:42px 1fr;gap:10px;margin-bottom:16px;position:relative}
+.exp-logo{width:42px;height:42px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--primary);border:1px solid var(--border);overflow:hidden}
+.exp-logo img{width:100%;height:100%;object-fit:contain}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:4px}
+.exp-title{font-size:12px;font-weight:700;color:var(--dark)}
+.exp-company{font-size:11px;font-weight:600;color:var(--primary)}
+.exp-meta{font-size:9px;color:var(--light-gray);display:flex;align-items:center;gap:4px;margin-top:2px}
+.exp-meta i{font-size:8px;color:var(--primary)}
+.exp-date{font-size:9.5px;font-weight:600;color:var(--primary);white-space:nowrap}
+.exp-desc{font-size:9.5px;color:var(--gray);line-height:1.55;margin-top:5px}
+.exp-desc li{margin-bottom:2px}
+
+/* Education */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.edu-item{background:var(--bg-sidebar);border-radius:8px;padding:10px 12px;display:flex;gap:8px;align-items:flex-start}
+.edu-icon{width:28px;height:28px;border-radius:6px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--primary);flex-shrink:0}
+.edu-school{font-size:9.5px;font-weight:600;color:var(--dark);line-height:1.3}
+.edu-degree{font-size:9px;color:var(--gray);margin-top:1px}
+.edu-date{font-size:8.5px;color:var(--primary);font-weight:600;float:right}
+
+/* Certifications */
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cert-item{background:var(--bg-sidebar);border-radius:8px;padding:10px 12px;display:flex;gap:8px;align-items:flex-start}
+.cert-icon{width:28px;height:28px;border-radius:6px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--primary);flex-shrink:0}
+.cert-name{font-size:9.5px;font-weight:600;color:var(--dark);line-height:1.3}
+.cert-org{font-size:8.5px;color:var(--gray);margin-top:1px}
+</style>
+</head>
+<body>
+
+<div class="resume">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <img src="images/nazmul-hero.jpg" alt="Md. Nazmul Hossain" class="photo">
+
+    <div class="sidebar-name">
+      <h1>Md. Nazmul Hossain</h1>
+      <p>Data Analyst | Business Analyst</p>
+      <div class="portfolio">Portfolio: <a href="https://himu7.github.io/Md.Nazmul-Hossain">himu7.github.io/Md.Nazmul-Hossain</a></div>
+    </div>
+
+    <p class="sidebar-bio">Data Analyst with hands-on experience in agri-tech and FMCG industries, specialising in ETL automation, predictive analytics, retailer loyalty programme design, and Power BI dashboard development. Proven ability to translate complex datasets into actionable business insights.</p>
+
+    <!-- Skills -->
+    <div>
+      <div class="section-title"><span class="dot"></span> Skills</div>
+
+      <div class="skills-category">
+        <div class="cat-label"><i class="fas fa-circle"></i> Analytics & BI</div>
+        <div class="skills-grid">
+          <span class="skill-chip">Power BI</span>
+          <span class="skill-chip">Excel</span>
+          <span class="skill-chip">Python</span>
+          <span class="skill-chip">SQL</span>
+          <span class="skill-chip">DAX</span>
+          <span class="skill-chip">GA4</span>
+        </div>
+      </div>
+
+      <div class="skills-category">
+        <div class="cat-label"><i class="fas fa-circle"></i> Data Science</div>
+        <ul class="skill-bullets">
+          <li>Predictive Modelling & Churn Analysis</li>
+          <li>ETL Automation & Data Pipelines</li>
+          <li>A/B Testing & Campaign Analysis</li>
+          <li>Time-Series Forecasting</li>
+        </ul>
+      </div>
+
+      <div class="skills-category">
+        <div class="cat-label"><i class="fas fa-circle"></i> Others</div>
+        <div class="skills-grid">
+          <span class="skill-chip">Project Mgmt</span>
+          <span class="skill-chip">Stakeholder Mgmt</span>
+          <span class="skill-chip">Cross-selling</span>
+          <span class="skill-chip">AOV Optimisation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <div><div class="label">Email</div><div class="value"><a href="mailto:himunazmul827@gmail.com">himunazmul827@gmail.com</a></div></div>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-link"></i>
+        <div><div class="label">Website</div><div class="value"><a href="https://himu7.github.io/Md.Nazmul-Hossain">himu7.github.io/Md.Nazmul-Hossain</a></div></div>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-phone"></i>
+        <div><div class="label">Phone</div><div class="value">(+880) 1877 978 979</div></div>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-location-dot"></i>
+        <div><div class="label">Current Address</div><div class="value">Gulshan 2, Dhaka, Bangladesh</div></div>
+      </div>
+    </div>
+
+    <!-- Socials -->
+    <div>
+      <div class="section-title">Socials</div>
+      <div class="social-item">
+        <div class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></div>
+        <div><div class="platform">LinkedIn</div><div class="handle">@md-nazmul-hossain</div></div>
+      </div>
+      <div class="social-item">
+        <div class="social-icon twitter"><i class="fab fa-twitter"></i></div>
+        <div><div class="platform">Twitter</div><div class="handle">@hiaboron</div></div>
+      </div>
+      <div class="social-item">
+        <div class="social-icon github"><i class="fab fa-github"></i></div>
+        <div><div class="platform">GitHub</div><div class="handle">@himu7</div></div>
+      </div>
+      <div class="social-item">
+        <div class="social-icon facebook"><i class="fab fa-facebook-f"></i></div>
+        <div><div class="platform">Facebook</div><div class="handle">@nazmul.hossain</div></div>
+      </div>
+    </div>
+
+    <!-- Tools -->
+    <div>
+      <div class="section-title">Tools</div>
+      <div class="tools-grid">
+        <div class="tool-box"><i class="tool-powerbi fas fa-chart-pie"></i><div class="tool-name">Power BI</div><div class="tool-desc">Dashboards</div></div>
+        <div class="tool-box"><i class="tool-python fab fa-python"></i><div class="tool-name">Python</div><div class="tool-desc">Analytics & ML</div></div>
+        <div class="tool-box"><i class="tool-sql fas fa-database"></i><div class="tool-name">SQL</div><div class="tool-desc">Data Queries</div></div>
+        <div class="tool-box"><i class="tool-excel fas fa-file-excel"></i><div class="tool-name">Excel</div><div class="tool-desc">Advanced Analysis</div></div>
+        <div class="tool-box"><i class="tool-ga fas fa-chart-line"></i><div class="tool-name">GA4</div><div class="tool-desc">Web Analytics</div></div>
+        <div class="tool-box"><i class="tool-metabase fas fa-chart-bar"></i><div class="tool-name">Metabase</div><div class="tool-desc">BI Platform</div></div>
+        <div class="tool-box"><i class="tool-git fab fa-github"></i><div class="tool-name">GitHub</div><div class="tool-desc">Version Control</div></div>
+        <div class="tool-box"><i class="tool-chatgpt fas fa-robot"></i><div class="tool-name">ChatGPT</div><div class="tool-desc">AI Research</div></div>
+      </div>
+    </div>
+
+    <!-- Languages -->
+    <div>
+      <div class="section-title">Languages</div>
+      <div class="lang-item">
+        <div class="lang-name">Bangla</div>
+        <div class="lang-level">Native</div>
+        <div class="lang-bar"><div class="fill" style="width:100%"></div></div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-name">English</div>
+        <div class="lang-level">Professional working</div>
+        <div class="lang-bar"><div class="fill" style="width:75%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- Experience -->
+    <div>
+      <div class="main-section-title"><span class="dot"></span> Experience</div>
+
+      <div class="exp-item">
+        <div class="exp-logo" style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:700">iF</div>
+        <div>
+          <div class="exp-header">
+            <div>
+              <div class="exp-title">Data Analyst</div>
+              <div class="exp-company">iFarmer.asia</div>
+              <div class="exp-meta"><i class="fas fa-location-dot"></i> Gulshan 2, Dhaka, Bangladesh</div>
+              <div class="exp-meta">Oct 2024 — Present &nbsp;|&nbsp; Agri-tech &nbsp;|&nbsp; Dept: Growth & Strategy</div>
+            </div>
+            <div class="exp-date">Oct 2024 — Present</div>
+          </div>
+          <ul class="exp-desc" style="padding-left:14px">
+            <li>Automated ETL processes for large agribusiness datasets using Python and Excel, increasing data integrity and slashing reporting latency by 33%.</li>
+            <li>Designed retailer loyalty programmes, contributing to an 18% reduction in retailer churn and 22% increase in repeat orders.</li>
+            <li>Developed a predictive churn model using Python and SQL that identified high-risk retailers, enabling a proactive retention strategy saving 35 lakh in potential lost revenue.</li>
+            <li>Leveraged Python to analyse retailer purchasing patterns, driving a 14% increase in AOV and 26% rise in multi-product conversions.</li>
+            <li>Led pilot programmes for different retailer tiers, resulting in 19% increase in order frequency; top-tier retailers generated 42% of total revenue.</li>
+            <li>Developed Power BI dashboards for Input, Output, NBO, and Field Operations teams, improving field efficiency by 20%.</li>
+            <li>Monitored campaign performance and conducted A/B testing, improving conversion rates by 11% and campaign ROI by 17%.</li>
+            <li>Strategised with cross-functional leadership to implement data-driven insights, catalysing a 15% revenue uplift across high-priority regions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-logo" style="background:#fff3e0;color:#e65100;font-size:9px;font-weight:700">AG</div>
+        <div>
+          <div class="exp-header">
+            <div>
+              <div class="exp-title">Business Analyst — Intern</div>
+              <div class="exp-company">Anwar Group of Industries | A1 Polymer</div>
+              <div class="exp-meta"><i class="fas fa-location-dot"></i> Motijheel, Dhaka, Bangladesh</div>
+              <div class="exp-meta">Jun 2024 — Aug 2024 &nbsp;|&nbsp; FMCG / Manufacturing &nbsp;|&nbsp; Dept: Business Development</div>
+            </div>
+            <div class="exp-date">Jun — Aug 2024</div>
+          </div>
+          <ul class="exp-desc" style="padding-left:14px">
+            <li>Optimised operational workflows by engineering automated Power BI reporting solutions, reducing manual reporting time by 20% and accelerating executive decision-making.</li>
+            <li>Engineered time-series forecasting models using Scikit-Learn to predict product demand, improving inventory accuracy by 15% and reducing stockouts.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div>
+      <div class="main-section-title"><span class="dot"></span> Education</div>
+      <div class="edu-grid">
+        <div class="edu-item">
+          <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div>
+            <div class="edu-school">University of Dhaka <span class="edu-date">2019 — 2024</span></div>
+            <div class="edu-degree">B.Sc in Statistics</div>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-icon"><i class="fas fa-school"></i></div>
+          <div>
+            <div class="edu-school">Government City College <span class="edu-date">2016 — 2018</span></div>
+            <div class="edu-degree">H.S.C in Science, Chattagram</div>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-icon"><i class="fas fa-school"></i></div>
+          <div>
+            <div class="edu-school">Bangladesh Bank Colony High School <span class="edu-date">2010 — 2015</span></div>
+            <div class="edu-degree">S.S.C in Science, Chattagram</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div>
+      <div class="main-section-title"><span class="dot"></span> Certifications</div>
+      <div class="cert-grid">
+        <div class="cert-item">
+          <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+          <div>
+            <div class="cert-name">15 Days of Power BI — Complete Microsoft Power BI Bootcamp</div>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon"><i class="fab fa-python"></i></div>
+          <div>
+            <div class="cert-name">Python Core</div>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon"><i class="fas fa-brain"></i></div>
+          <div>
+            <div class="cert-name">Python for Data Science and Machine Learning from A–Z</div>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon"><i class="fas fa-database"></i></div>
+          <div>
+            <div class="cert-name">15 Days of SQL: The Complete SQL Masterclass 2023</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interests -->
+    <div>
+      <div class="main-section-title"><span class="dot"></span> Interests</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span style="font-size:10px;background:var(--accent);color:var(--primary);padding:5px 12px;border-radius:20px;font-weight:500"><i class="fas fa-cricket-bat-ball" style="margin-right:4px"></i> Playing Cricket</span>
+        <span style="font-size:10px;background:var(--accent);color:var(--primary);padding:5px 12px;border-radius:20px;font-weight:500"><i class="fas fa-table-tennis-paddle-ball" style="margin-right:4px"></i> Table Tennis</span>
+        <span style="font-size:10px;background:var(--accent);color:var(--primary);padding:5px 12px;border-radius:20px;font-weight:500"><i class="fas fa-plane" style="margin-right:4px"></i> Travelling</span>
+        <span style="font-size:10px;background:var(--accent);color:var(--primary);padding:5px 12px;border-radius:20px;font-weight:500"><i class="fas fa-cards" style="margin-right:4px"></i> 29 Card Game</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
